@@ -1,10 +1,11 @@
 openapi: 3.0.1
 info:
   title: Stacklab Task Management API
-  description: JWT-secured task, project, user, notification, and reporting API.
+  description: "JWT-secured task, project, user, notification, and reporting API."
   version: 1.0.0
 servers:
 - url: http://localhost:8080
+  description: Generated server url
 paths:
   /api/users/{id}:
     get:
@@ -19,12 +20,12 @@ paths:
           type: integer
           format: int64
       responses:
-        '200':
+        "200":
           description: OK
           content:
             '*/*':
               schema:
-                $ref: '#/components/schemas/UserView'
+                $ref: "#/components/schemas/UserView"
       security:
       - bearerAuth: []
     put:
@@ -42,15 +43,15 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UserUpdate'
+              $ref: "#/components/schemas/UserUpdate"
         required: true
       responses:
-        '200':
+        "200":
           description: OK
           content:
             '*/*':
               schema:
-                $ref: '#/components/schemas/UserView'
+                $ref: "#/components/schemas/UserView"
       security:
       - bearerAuth: []
     delete:
@@ -65,7 +66,7 @@ paths:
           type: integer
           format: int64
       responses:
-        '204':
+        "204":
           description: No Content
       security:
       - bearerAuth: []
@@ -82,12 +83,12 @@ paths:
           type: integer
           format: int64
       responses:
-        '200':
+        "200":
           description: OK
           content:
             '*/*':
               schema:
-                $ref: '#/components/schemas/TaskView'
+                $ref: "#/components/schemas/TaskView"
       security:
       - bearerAuth: []
     put:
@@ -105,15 +106,15 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/TaskInput'
+              $ref: "#/components/schemas/TaskInput"
         required: true
       responses:
-        '200':
+        "200":
           description: OK
           content:
             '*/*':
               schema:
-                $ref: '#/components/schemas/TaskView'
+                $ref: "#/components/schemas/TaskView"
       security:
       - bearerAuth: []
     delete:
@@ -128,7 +129,7 @@ paths:
           type: integer
           format: int64
       responses:
-        '200':
+        "200":
           description: OK
       security:
       - bearerAuth: []
@@ -145,12 +146,12 @@ paths:
           type: integer
           format: int64
       responses:
-        '200':
+        "200":
           description: OK
           content:
             '*/*':
               schema:
-                $ref: '#/components/schemas/ProjectView'
+                $ref: "#/components/schemas/ProjectView"
       security:
       - bearerAuth: []
     put:
@@ -168,15 +169,15 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ProjectInput'
+              $ref: "#/components/schemas/ProjectInput"
         required: true
       responses:
-        '200':
+        "200":
           description: OK
           content:
             '*/*':
               schema:
-                $ref: '#/components/schemas/ProjectView'
+                $ref: "#/components/schemas/ProjectView"
       security:
       - bearerAuth: []
   /api/users:
@@ -208,20 +209,20 @@ paths:
           default: 20
       - name: sort
         in: query
-        description: 'Sorting criteria in the format: property,(asc|desc). Default
-          sort order is ascending. Multiple sort criteria are supported.'
+        description: "Sorting criteria in the format: property,(asc|desc). Default\
+          \ sort order is ascending. Multiple sort criteria are supported."
         required: false
         schema:
           type: array
           items:
             type: string
       responses:
-        '200':
+        "200":
           description: OK
           content:
             '*/*':
               schema:
-                $ref: '#/components/schemas/PageUserView'
+                $ref: "#/components/schemas/PageUserView"
       security:
       - bearerAuth: []
     post:
@@ -232,15 +233,15 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UserCreate'
+              $ref: "#/components/schemas/UserCreate"
         required: true
       responses:
-        '201':
+        "201":
           description: Created
           content:
             '*/*':
               schema:
-                $ref: '#/components/schemas/UserView'
+                $ref: "#/components/schemas/UserView"
       security:
       - bearerAuth: []
   /api/tasks:
@@ -309,22 +310,22 @@ paths:
           default: 20
       - name: sort
         in: query
-        description: 'Sorting criteria in the format: property,(asc|desc). Default
-          sort order is ascending. Multiple sort criteria are supported.'
+        description: "Sorting criteria in the format: property,(asc|desc). Default\
+          \ sort order is ascending. Multiple sort criteria are supported."
         required: false
         schema:
           type: array
           items:
             type: string
           default:
-          - createdAt,DESC
+          - "createdAt,DESC"
       responses:
-        '200':
+        "200":
           description: OK
           content:
             '*/*':
               schema:
-                $ref: '#/components/schemas/PageTaskView'
+                $ref: "#/components/schemas/PageTaskView"
       security:
       - bearerAuth: []
     post:
@@ -335,15 +336,15 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/TaskCreate'
+              $ref: "#/components/schemas/TaskCreate"
         required: true
       responses:
-        '200':
+        "200":
           description: OK
           content:
             '*/*':
               schema:
-                $ref: '#/components/schemas/TaskView'
+                $ref: "#/components/schemas/TaskView"
       security:
       - bearerAuth: []
   /api/projects:
@@ -380,22 +381,22 @@ paths:
           default: 20
       - name: sort
         in: query
-        description: 'Sorting criteria in the format: property,(asc|desc). Default
-          sort order is ascending. Multiple sort criteria are supported.'
+        description: "Sorting criteria in the format: property,(asc|desc). Default\
+          \ sort order is ascending. Multiple sort criteria are supported."
         required: false
         schema:
           type: array
           items:
             type: string
           default:
-          - createdAt,DESC
+          - "createdAt,DESC"
       responses:
-        '200':
+        "200":
           description: OK
           content:
             '*/*':
               schema:
-                $ref: '#/components/schemas/PageProjectView'
+                $ref: "#/components/schemas/PageProjectView"
       security:
       - bearerAuth: []
     post:
@@ -406,15 +407,15 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ProjectInput'
+              $ref: "#/components/schemas/ProjectInput"
         required: true
       responses:
-        '200':
+        "200":
           description: OK
           content:
             '*/*':
               schema:
-                $ref: '#/components/schemas/ProjectView'
+                $ref: "#/components/schemas/ProjectView"
       security:
       - bearerAuth: []
   /api/auth/register:
@@ -426,15 +427,15 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/RegisterRequest'
+              $ref: "#/components/schemas/RegisterRequest"
         required: true
       responses:
-        '201':
+        "201":
           description: Created
           content:
             '*/*':
               schema:
-                $ref: '#/components/schemas/AuthResponse'
+                $ref: "#/components/schemas/AuthResponse"
   /api/auth/login:
     post:
       tags:
@@ -444,15 +445,15 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/LoginRequest'
+              $ref: "#/components/schemas/LoginRequest"
         required: true
       responses:
-        '200':
+        "200":
           description: OK
           content:
             '*/*':
               schema:
-                $ref: '#/components/schemas/AuthResponse'
+                $ref: "#/components/schemas/AuthResponse"
   /api/notifications/{id}/read:
     patch:
       tags:
@@ -466,12 +467,12 @@ paths:
           type: integer
           format: int64
       responses:
-        '200':
+        "200":
           description: OK
           content:
             '*/*':
               schema:
-                $ref: '#/components/schemas/NotificationView'
+                $ref: "#/components/schemas/NotificationView"
       security:
       - bearerAuth: []
   /api/tasks/{id}/activity:
@@ -486,15 +487,38 @@ paths:
         schema:
           type: integer
           format: int64
+      - name: page
+        in: query
+        description: Zero-based page index (0..N)
+        required: false
+        schema:
+          minimum: 0
+          type: integer
+          default: 0
+      - name: size
+        in: query
+        description: The size of the page to be returned
+        required: false
+        schema:
+          minimum: 1
+          type: integer
+          default: 20
+      - name: sort
+        in: query
+        description: "Sorting criteria in the format: property,(asc|desc). Default\
+          \ sort order is ascending. Multiple sort criteria are supported."
+        required: false
+        schema:
+          type: array
+          items:
+            type: string
       responses:
-        '200':
+        "200":
           description: OK
           content:
             '*/*':
               schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/ActivityView'
+                $ref: "#/components/schemas/PageActivityView"
       security:
       - bearerAuth: []
   /api/projects/{id}/activity:
@@ -509,15 +533,38 @@ paths:
         schema:
           type: integer
           format: int64
+      - name: page
+        in: query
+        description: Zero-based page index (0..N)
+        required: false
+        schema:
+          minimum: 0
+          type: integer
+          default: 0
+      - name: size
+        in: query
+        description: The size of the page to be returned
+        required: false
+        schema:
+          minimum: 1
+          type: integer
+          default: 20
+      - name: sort
+        in: query
+        description: "Sorting criteria in the format: property,(asc|desc). Default\
+          \ sort order is ascending. Multiple sort criteria are supported."
+        required: false
+        schema:
+          type: array
+          items:
+            type: string
       responses:
-        '200':
+        "200":
           description: OK
           content:
             '*/*':
               schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/ActivityView'
+                $ref: "#/components/schemas/PageActivityView"
       security:
       - bearerAuth: []
   /api/notifications:
@@ -525,15 +572,39 @@ paths:
       tags:
       - notification-controller
       operationId: list_3
+      parameters:
+      - name: page
+        in: query
+        description: Zero-based page index (0..N)
+        required: false
+        schema:
+          minimum: 0
+          type: integer
+          default: 0
+      - name: size
+        in: query
+        description: The size of the page to be returned
+        required: false
+        schema:
+          minimum: 1
+          type: integer
+          default: 20
+      - name: sort
+        in: query
+        description: "Sorting criteria in the format: property,(asc|desc). Default\
+          \ sort order is ascending. Multiple sort criteria are supported."
+        required: false
+        schema:
+          type: array
+          items:
+            type: string
       responses:
-        '200':
+        "200":
           description: OK
           content:
             '*/*':
               schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/NotificationView'
+                $ref: "#/components/schemas/PageNotificationView"
       security:
       - bearerAuth: []
   /api/analytics:
@@ -542,7 +613,7 @@ paths:
       - analytics-controller
       operationId: overview
       responses:
-        '200':
+        "200":
           description: OK
           content:
             '*/*':
@@ -565,7 +636,7 @@ paths:
           type: integer
           format: int64
       responses:
-        '200':
+        "200":
           description: OK
           content:
             '*/*':
@@ -581,7 +652,7 @@ paths:
       - analytics-controller
       operationId: breakdown
       responses:
-        '200':
+        "200":
           description: OK
           content:
             '*/*':
@@ -597,8 +668,13 @@ components:
       type: object
       properties:
         name:
+          maxLength: 120
+          minLength: 0
+          pattern: .*\S.*
           type: string
         email:
+          maxLength: 190
+          minLength: 0
           type: string
         role:
           type: string
@@ -827,7 +903,7 @@ components:
           type: integer
           format: int64
         user:
-          $ref: '#/components/schemas/UserView'
+          $ref: "#/components/schemas/UserView"
     LoginRequest:
       required:
       - email
@@ -867,25 +943,25 @@ components:
           type: boolean
         last:
           type: boolean
-        numberOfElements:
-          type: integer
-          format: int32
         size:
           type: integer
           format: int32
         content:
           type: array
           items:
-            $ref: '#/components/schemas/UserView'
+            $ref: "#/components/schemas/UserView"
         number:
           type: integer
           format: int32
         sort:
           type: array
           items:
-            $ref: '#/components/schemas/SortObject'
+            $ref: "#/components/schemas/SortObject"
+        numberOfElements:
+          type: integer
+          format: int32
         pageable:
-          $ref: '#/components/schemas/PageableObject'
+          $ref: "#/components/schemas/PageableObject"
         empty:
           type: boolean
     PageableObject:
@@ -897,17 +973,17 @@ components:
         sort:
           type: array
           items:
-            $ref: '#/components/schemas/SortObject'
-        unpaged:
-          type: boolean
-        paged:
-          type: boolean
-        pageSize:
-          type: integer
-          format: int32
+            $ref: "#/components/schemas/SortObject"
         pageNumber:
           type: integer
           format: int32
+        pageSize:
+          type: integer
+          format: int32
+        paged:
+          type: boolean
+        unpaged:
+          type: boolean
     SortObject:
       type: object
       properties:
@@ -934,25 +1010,25 @@ components:
           type: boolean
         last:
           type: boolean
-        numberOfElements:
-          type: integer
-          format: int32
         size:
           type: integer
           format: int32
         content:
           type: array
           items:
-            $ref: '#/components/schemas/TaskView'
+            $ref: "#/components/schemas/TaskView"
         number:
           type: integer
           format: int32
         sort:
           type: array
           items:
-            $ref: '#/components/schemas/SortObject'
+            $ref: "#/components/schemas/SortObject"
+        numberOfElements:
+          type: integer
+          format: int32
         pageable:
-          $ref: '#/components/schemas/PageableObject'
+          $ref: "#/components/schemas/PageableObject"
         empty:
           type: boolean
     ActivityView:
@@ -981,6 +1057,40 @@ components:
         occurredAt:
           type: string
           format: date-time
+    PageActivityView:
+      type: object
+      properties:
+        totalElements:
+          type: integer
+          format: int64
+        totalPages:
+          type: integer
+          format: int32
+        first:
+          type: boolean
+        last:
+          type: boolean
+        size:
+          type: integer
+          format: int32
+        content:
+          type: array
+          items:
+            $ref: "#/components/schemas/ActivityView"
+        number:
+          type: integer
+          format: int32
+        sort:
+          type: array
+          items:
+            $ref: "#/components/schemas/SortObject"
+        numberOfElements:
+          type: integer
+          format: int32
+        pageable:
+          $ref: "#/components/schemas/PageableObject"
+        empty:
+          type: boolean
     PageProjectView:
       type: object
       properties:
@@ -994,25 +1104,59 @@ components:
           type: boolean
         last:
           type: boolean
-        numberOfElements:
-          type: integer
-          format: int32
         size:
           type: integer
           format: int32
         content:
           type: array
           items:
-            $ref: '#/components/schemas/ProjectView'
+            $ref: "#/components/schemas/ProjectView"
         number:
           type: integer
           format: int32
         sort:
           type: array
           items:
-            $ref: '#/components/schemas/SortObject'
+            $ref: "#/components/schemas/SortObject"
+        numberOfElements:
+          type: integer
+          format: int32
         pageable:
-          $ref: '#/components/schemas/PageableObject'
+          $ref: "#/components/schemas/PageableObject"
+        empty:
+          type: boolean
+    PageNotificationView:
+      type: object
+      properties:
+        totalElements:
+          type: integer
+          format: int64
+        totalPages:
+          type: integer
+          format: int32
+        first:
+          type: boolean
+        last:
+          type: boolean
+        size:
+          type: integer
+          format: int32
+        content:
+          type: array
+          items:
+            $ref: "#/components/schemas/NotificationView"
+        number:
+          type: integer
+          format: int32
+        sort:
+          type: array
+          items:
+            $ref: "#/components/schemas/SortObject"
+        numberOfElements:
+          type: integer
+          format: int32
+        pageable:
+          $ref: "#/components/schemas/PageableObject"
         empty:
           type: boolean
   securitySchemes:

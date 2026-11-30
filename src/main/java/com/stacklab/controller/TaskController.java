@@ -6,5 +6,5 @@ import com.stacklab.dto.ApiDtos.*;import com.stacklab.entity.*;import com.stackl
  @GetMapping("/{id}") public TaskView get(@PathVariable Long id){return service.get(id);}
  @PutMapping("/{id}") public TaskView update(@PathVariable Long id,@Valid @RequestBody TaskInput r){return service.update(id,r);}
  @DeleteMapping("/{id}") @PreAuthorize("hasAnyRole('ADMIN','MANAGER')") public void delete(@PathVariable Long id){service.delete(id);}
- @GetMapping("/{id}/activity") public java.util.List<ActivityView> history(@PathVariable Long id){service.get(id);return activity.findByTaskIdOrderByOccurredAtDesc(id).stream().map(ActivityView::of).toList();}
+ @GetMapping("/{id}/activity") public Page<ActivityView> history(@PathVariable Long id,@ParameterObject @PageableDefault(size=20) Pageable page){service.get(id);return activity.findByTaskIdOrderByOccurredAtDesc(id,page).map(ActivityView::of);}
 }

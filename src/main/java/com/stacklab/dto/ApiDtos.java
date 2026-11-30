@@ -7,7 +7,7 @@ public final class ApiDtos {
  public record AuthResponse(String token,String tokenType,long expiresIn,UserView user){}
  public record UserView(Long id,String name,String email,Role role,boolean active) { public static UserView of(AppUser u){return new UserView(u.getId(),u.getName(),u.getEmail(),u.getRole(),u.isActive());} }
  public record UserCreate(@NotBlank String name,@NotBlank @Email String email,@NotBlank @Size(min=8) String password,@NotNull Role role){}
- public record UserUpdate(String name,@Email String email,Role role,Boolean active){}
+ public record UserUpdate(@Pattern(regexp=".*\\S.*",message="must not be blank") @Size(max=120) String name,@Email @Size(max=190) String email,Role role,Boolean active){}
  public record ProjectInput(@NotBlank String name,String description,Long managerId,Boolean archived){}
  public record ProjectView(Long id,String name,String description,Long managerId,String managerName,boolean archived,Instant createdAt,Instant updatedAt){public static ProjectView of(Project p){return new ProjectView(p.getId(),p.getName(),p.getDescription(),p.getManager()==null?null:p.getManager().getId(),p.getManager()==null?null:p.getManager().getName(),p.isArchived(),p.getCreatedAt(),p.getUpdatedAt());}}
  public record TaskInput(String title,String description,Long assigneeId,Long projectId,Instant deadline,Priority priority,TaskStatus status,@NotNull Long version){}

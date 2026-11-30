@@ -30,7 +30,7 @@
       {"name": "Delete task", "request": {"method": "DELETE", "header": [{"key": "Authorization", "value": "Bearer {{managerToken}}"}], "url": "{{baseUrl}}/api/tasks/{{taskId}}"}, "event": [{"listen": "test", "script": {"exec": ["pm.test('task deleted', () => pm.response.to.have.status(200));"]}}]}
     ]},
     {"name": "Notifications and analytics", "item": [
-      {"name": "My notifications", "request": {"method": "GET", "header": [{"key": "Authorization", "value": "Bearer {{employeeToken}}"}], "url": "{{baseUrl}}/api/notifications"}, "event": [{"listen": "test", "script": {"exec": ["if (pm.response.code === 200 && pm.response.json().length) pm.collectionVariables.set('notificationId', pm.response.json()[0].id);"]}}]},
+      {"name": "My notifications", "request": {"method": "GET", "header": [{"key": "Authorization", "value": "Bearer {{employeeToken}}"}], "url": "{{baseUrl}}/api/notifications?page=0&size=20"}, "event": [{"listen": "test", "script": {"exec": ["const content = pm.response.json().content || []; if (pm.response.code === 200 && content.length) pm.collectionVariables.set('notificationId', content[0].id);"]}}]},
       {"name": "Mark my notification read", "request": {"method": "PATCH", "header": [{"key": "Authorization", "value": "Bearer {{employeeToken}}"}], "url": "{{baseUrl}}/api/notifications/{{notificationId}}/read"}},
       {"name": "Analytics overview", "request": {"method": "GET", "header": [{"key": "Authorization", "value": "Bearer {{managerToken}}"}], "url": "{{baseUrl}}/api/analytics"}},
       {"name": "Analytics breakdown", "request": {"method": "GET", "header": [{"key": "Authorization", "value": "Bearer {{managerToken}}"}], "url": "{{baseUrl}}/api/analytics/breakdown"}},
