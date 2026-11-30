@@ -1,0 +1,36 @@
+databases:
+  - name: stacklab-db
+    databaseName: stacklab
+    user: stacklab
+    plan: free
+    region: singapore
+
+services:
+  - type: web
+    name: stacklab-api
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    autoDeployTrigger: commit
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: prod
+      - key: DB_HOST
+        fromDatabase:
+          name: stacklab-db
+          property: host
+      - key: DB_NAME
+        fromDatabase:
+          name: stacklab-db
+          property: database
+      - key: DB_USERNAME
+        fromDatabase:
+          name: stacklab-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: stacklab-db
+          property: password
+      - key: JWT_SECRET
+        generateValue: true
