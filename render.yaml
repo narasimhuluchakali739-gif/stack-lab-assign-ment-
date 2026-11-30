@@ -12,6 +12,7 @@ services:
     plan: free
     region: singapore
     dockerfilePath: ./Dockerfile
+    healthCheckPath: /actuator/health
     autoDeployTrigger: commit
     envVars:
       - key: SPRING_PROFILES_ACTIVE
@@ -24,6 +25,8 @@ services:
         fromDatabase:
           name: stacklab-db
           property: database
+      - key: DB_PORT
+        value: "5432"
       - key: DB_USERNAME
         fromDatabase:
           name: stacklab-db

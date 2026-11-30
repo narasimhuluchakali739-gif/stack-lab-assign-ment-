@@ -1,4 +1,5 @@
 target/
+.maven-cache/
 .idea/
 *.iml
 .env
