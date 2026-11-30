@@ -3,14 +3,14 @@ databases:
     databaseName: stacklab
     user: stacklab
     plan: free
-    region: singapore
+    region: oregon
 
 services:
   - type: web
     name: stacklab-api
     runtime: docker
     plan: free
-    region: singapore
+    region: oregon
     dockerfilePath: ./Dockerfile
     healthCheckPath: /actuator/health
     autoDeployTrigger: commit
