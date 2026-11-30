@@ -38,7 +38,7 @@ public class SecurityConfig {
                                     "message", "Access denied", "path", r.getRequestURI()));
                 }))
                 .authorizeHttpRequests(a -> {
-                    a.requestMatchers("/api/auth/**", "/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs.yaml",
+                    a.requestMatchers("/", "/api/auth/**", "/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs.yaml",
                             "/v3/api-docs/**", "/actuator/health", "/actuator/health/**").permitAll();
                     if (environment.acceptsProfiles(Profiles.of("dev"))) {
                         a.requestMatchers("/h2-console/**").permitAll();
