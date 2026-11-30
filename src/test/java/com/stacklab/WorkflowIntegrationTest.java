@@ -9,6 +9,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 
@@ -21,6 +23,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
         "spring.datasource.url=jdbc:h2:mem:workflow-test;MODE=PostgreSQL;DB_CLOSE_DELAY=-1;DATABASE_TO_LOWER=TRUE"
 })
 @AutoConfigureMockMvc
+@ActiveProfiles("dev")
 class WorkflowIntegrationTest {
     @Autowired MockMvc mvc;
     @Autowired ObjectMapper mapper;
@@ -61,6 +64,10 @@ class WorkflowIntegrationTest {
 
         mvc.perform(get("/api/tasks/{id}", taskId).header("Authorization", bearer(otherEmployee)))
                 .andExpect(status().isForbidden());
+        mvc.perform(put("/api/tasks/{id}", taskId).header("Authorization", bearer(otherEmployee))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"version\":" + version + ",\"status\":\"IN_PROGRESS\"}"))
+                .andExpect(status().isForbidden());
         MvcResult progress = mvc.perform(put("/api/tasks/{id}", taskId).header("Authorization", bearer(employee))
                         .contentType(MediaType.APPLICATION_JSON).content("{\"version\":" + version + ",\"status\":\"IN_PROGRESS\"}"))
                 .andExpect(status().isOk()).andReturn();
@@ -68,10 +75,12 @@ class WorkflowIntegrationTest {
         mvc.perform(put("/api/tasks/{id}", taskId).header("Authorization", bearer(employee))
                         .contentType(MediaType.APPLICATION_JSON).content("{\"version\":" + version + ",\"title\":\"forbidden edit\"}"))
                 .andExpect(status().isForbidden());
-        org.junit.jupiter.api.Assertions.assertTrue(notifications.findByUserIdOrderByCreatedAtDesc(3L).stream()
+        org.junit.jupiter.api.Assertions.assertTrue(notifications.findByUserIdOrderByCreatedAtDesc(3L, PageRequest.of(0, 20)).stream()
                 .anyMatch(n -> n.getMessage().equals("You have been assigned task: Integration task")));
         mvc.perform(get("/api/notifications").header("Authorization", bearer(employee)))
-                .andExpect(status().isOk()).andExpect(content().string(org.hamcrest.Matchers.containsString("Integration task")));
+                .andExpect(status().isOk()).andExpect(jsonPath("$.totalElements").isNumber())
+                .andExpect(jsonPath("$.content").isArray())
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("Integration task")));
 
         MvcResult completed = mvc.perform(put("/api/tasks/{id}", taskId).header("Authorization", bearer(manager))
                         .contentType(MediaType.APPLICATION_JSON)
@@ -85,7 +94,8 @@ class WorkflowIntegrationTest {
                         .content("{\"version\":" + version + ",\"status\":\"REVIEW\"}"))
                 .andExpect(status().isConflict()).andExpect(jsonPath("$.message").value(org.hamcrest.Matchers.containsString("reload")));
         mvc.perform(get("/api/tasks/{id}/activity", taskId).header("Authorization", bearer(employee)))
-                .andExpect(status().isOk()).andExpect(jsonPath("$[?(@.field=='status')]").isNotEmpty());
+                .andExpect(status().isOk()).andExpect(jsonPath("$.totalElements").isNumber())
+                .andExpect(jsonPath("$.content[?(@.field=='status')]").isNotEmpty());
 
         mvc.perform(get("/api/analytics").header("Authorization", bearer(manager)))
                 .andExpect(status().isOk()).andExpect(jsonPath("$.totalTasks").isNumber()).andExpect(jsonPath("$.completedTasks").isNumber());
@@ -98,6 +108,11 @@ class WorkflowIntegrationTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{\"name\":\"Integration project\",\"description\":\"updated\",\"managerId\":2,\"archived\":true}"))
                 .andExpect(status().isOk()).andExpect(jsonPath("$.archived").value(true));
+
+        mvc.perform(put("/api/users/4").header("Authorization", bearer(admin))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"name\":\" \",\"email\":\"sam@stacklab.local\"}"))
+                .andExpect(status().isBadRequest()).andExpect(jsonPath("$.status").value(400));
 
         mvc.perform(delete("/api/users/4").header("Authorization", bearer(admin)))
                 .andExpect(status().isNoContent());
